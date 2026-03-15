@@ -35,6 +35,10 @@
                 <a href="{{ route('student.quiz-attempts') }}">
                     <img src="{{asset('uploads/website-images/quiz.svg')}}">{{ __('My Quiz Attempts') }}</a>
             </li>
+            <li class="{{ Route::is('student.certificates.*') ? 'active' : '' }}">
+                <a href="{{ route('student.certificates.index') }}">
+                    <i class="fas fa-certificate"></i>{{ __('My Certificates') }}</a>
+            </li>
         </ul>
     </nav>
     <div class="dashboard__sidebar-title mt-30 mb-20">

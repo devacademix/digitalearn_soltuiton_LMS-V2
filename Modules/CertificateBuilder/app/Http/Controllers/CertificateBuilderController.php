@@ -17,7 +17,15 @@ class CertificateBuilderController extends Controller
      */
     public function index()
     {
-        $certificate = CertificateBuilder::first();
+        $certificate = CertificateBuilder::firstOrCreate(
+            ['id' => 1],
+            [
+                'background' => 'uploads/website-images/certificate.png',
+                'title' => 'Certificate Of Completion',
+                'sub_title' => 'This certifies that',
+                'description' => '[student_name] has successfully completed [course] on [date].',
+            ]
+        );
         $certificateItems = CertificateBuilderItem::all();
         return view('certificatebuilder::index', compact('certificate', 'certificateItems'));
     }
@@ -53,7 +61,7 @@ class CertificateBuilderController extends Controller
             $request->validated()
         );
         if($request->hasFile('background')){
-            $file_name = file_upload($request->background, 'uploads/custom-images/', $certificate->image);
+            $file_name = file_upload($request->background, 'uploads/custom-images/', $certificate->background);
             $certificate->background = $file_name;
             $certificate->save();
         }

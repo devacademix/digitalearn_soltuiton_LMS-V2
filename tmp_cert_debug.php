@@ -1,0 +1,21 @@
+<?php
+require __DIR__.'/vendor/autoload.php';
+$app=require __DIR__.'/bootstrap/app.php';
+$kernel=$app->make(Illuminate\Contracts\Console\Kernel::class);$kernel->bootstrap();
+$service=app(Modules\CertificateBuilder\app\Services\CertificateService::class);
+$ref=new ReflectionClass($service);
+$mResolveSig=$ref->getMethod('resolveSignatureImageSource');$mResolveSig->setAccessible(true);
+$mLogo=$ref->getMethod('resolveCompanyLogoImageSource');$mLogo->setAccessible(true);
+$mQR=$ref->getMethod('generateQrCodeDataUri');$mQR->setAccessible(true);
+$setting=cache('setting') ?? (object)[];
+$template=Modules\CertificateBuilder\app\Models\CertificateTemplate::where('is_active',1)->first();
+$sig=$mResolveSig->invoke($service, $template?->signature_image, data_get($setting,'default_certificate_signature','uploads/website-images/signature.png'));
+$logo=$mLogo->invoke($service, $setting);
+$qr=$mQR->invoke($service, route('certificate.verify.id',['certificateId'=>'DLS-TEST-2026-ABCDE']));
+echo 'tpl_sig='.(string)($template?->signature_image)."\n";
+echo 'set_sig='.data_get($setting,'default_certificate_signature','<null>')."\n";
+echo 'sig_len='.(is_string($sig)?strlen($sig):0)."\n";
+echo 'logo_path='.data_get($setting,'logo','<null>')."\n";
+echo 'footer_logo='.data_get($setting,'footer_logo','<null>')."\n";
+echo 'logo_len='.(is_string($logo)?strlen($logo):0)."\n";
+echo 'qr_len='.(is_string($qr)?strlen($qr):0)."\n";

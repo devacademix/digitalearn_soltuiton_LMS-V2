@@ -8,12 +8,14 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Modules\GlobalSetting\app\Enums\AllTimeZoneEnum;
 use Modules\GlobalSetting\app\Models\CustomCode;
 use Modules\GlobalSetting\app\Models\CustomPagination;
 use Modules\GlobalSetting\app\Models\MarketingSetting;
 use Modules\GlobalSetting\app\Models\SeoSetting;
 use Modules\GlobalSetting\app\Models\Setting;
+use Modules\FooterSetting\app\Models\FooterSetting;
 use ZipArchive;
 use Pion\Laravel\ChunkUpload\Receiver\FileReceiver;
 use Pion\Laravel\ChunkUpload\Handler\HandlerFactory;
@@ -30,8 +32,9 @@ class GlobalSettingController extends Controller {
         checkAdminHasPermissionAndThrowException('setting.view');
         $custom_paginations = CustomPagination::all();
         $all_timezones = AllTimeZoneEnum::getAll();
+        $footerSetting = Schema::hasTable('footer_settings') ? FooterSetting::first() : null;
 
-        return view('globalsetting::settings.index', compact('custom_paginations', 'all_timezones'));
+        return view('globalsetting::settings.index', compact('custom_paginations', 'all_timezones', 'footerSetting'));
     }
 
     public function commission_setting() {
@@ -96,6 +99,11 @@ class GlobalSettingController extends Controller {
 
     public function update_logo_favicon(Request $request) {
         checkAdminHasPermissionAndThrowException('setting.update');
+        $request->validate([
+            'default_certificate_signature' => ['nullable', 'image', 'max:4096'],
+            'default_certificate_instructor_name' => ['nullable', 'string', 'max:255'],
+            'default_certificate_instructor_title' => ['nullable', 'string', 'max:255'],
+        ]);
 
         if ($request->file('logo')) {
             $file_name = file_upload($request->logo, 'uploads/custom-images/', $this->cachedSetting?->logo);
@@ -109,6 +117,31 @@ class GlobalSettingController extends Controller {
         if ($request->file('preloader')) {
             $file_name = file_upload($request->preloader, 'uploads/custom-images/');
             Setting::where('key', 'preloader')->update(['value' => $file_name]);
+        }
+        if ($request->file('footer_logo') && Schema::hasTable('footer_settings')) {
+            $footerSetting = FooterSetting::firstOrCreate(['id' => 1], []);
+            $fileName = file_upload($request->file('footer_logo'), 'uploads/custom-images/', $footerSetting->logo);
+            $footerSetting->update(['logo' => $fileName]);
+        }
+        if ($request->file('default_certificate_signature')) {
+            $fileName = file_upload(
+                $request->file('default_certificate_signature'),
+                'uploads/custom-images/',
+                data_get($this->cachedSetting, 'default_certificate_signature')
+            );
+            Setting::updateOrCreate(['key' => 'default_certificate_signature'], ['value' => $fileName]);
+        }
+        if ($request->filled('default_certificate_instructor_name')) {
+            Setting::updateOrCreate(
+                ['key' => 'default_certificate_instructor_name'],
+                ['value' => $request->default_certificate_instructor_name]
+            );
+        }
+        if ($request->filled('default_certificate_instructor_title')) {
+            Setting::updateOrCreate(
+                ['key' => 'default_certificate_instructor_title'],
+                ['value' => $request->default_certificate_instructor_title]
+            );
         }
 
         $this->put_setting_cache();

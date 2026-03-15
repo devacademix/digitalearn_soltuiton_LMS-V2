@@ -1,7 +1,7 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Modules\CertificateBuilder\app\Http\Controllers\CertificateApiController;
 
 /*
     |--------------------------------------------------------------------------
@@ -15,5 +15,11 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware(['auth:sanctum'])->prefix('v1')->name('api.')->group(function () {
-    Route::get('certificatebuilder', fn (Request $request) => $request->user())->name('certificatebuilder');
+    Route::get('certificates', [CertificateApiController::class, 'myCertificates'])->name('certificates.index');
+    Route::get('certificates/{certificateId}', [CertificateApiController::class, 'show'])->name('certificates.show');
+    Route::get('certificates/{certificateId}/download', [CertificateApiController::class, 'download'])->name('certificates.download');
+});
+
+Route::prefix('v1')->name('api.')->group(function () {
+    Route::get('certificate-verification/{certificateId}', [CertificateApiController::class, 'verify'])->name('certificates.verify');
 });

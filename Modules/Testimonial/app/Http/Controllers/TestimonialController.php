@@ -44,6 +44,11 @@ class TestimonialController extends Controller
             $testimonial->image = $file_name;
             $testimonial->save();
         }
+        if ($testimonial && $request->hasFile('video')) {
+            $video_name = file_upload($request->video, 'uploads/testimonial-videos/', $testimonial->video);
+            $testimonial->video = $video_name;
+            $testimonial->save();
+        }
 
         $languages = allLanguages();
 
@@ -91,6 +96,11 @@ class TestimonialController extends Controller
             $testimonial->image = $file_name;
             $testimonial->save();
         }
+        if ($testimonial && $request->hasFile('video')) {
+            $video_name = file_upload($request->video, 'uploads/testimonial-videos/', $testimonial->video);
+            $testimonial->video = $video_name;
+            $testimonial->save();
+        }
 
         $this->updateTranslations(
             $testimonial,
@@ -114,6 +124,11 @@ class TestimonialController extends Controller
         if ($testimonial->image) {
             if (File::exists(public_path($testimonial->image))) {
                 @unlink(public_path($testimonial->image));
+            }
+        }
+        if ($testimonial->video) {
+            if (File::exists(public_path($testimonial->video))) {
+                @unlink(public_path($testimonial->video));
             }
         }
         $testimonial->delete();

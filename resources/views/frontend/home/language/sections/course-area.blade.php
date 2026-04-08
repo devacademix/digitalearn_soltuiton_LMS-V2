@@ -243,14 +243,6 @@
                                     </ul>
                                     <p>{{ truncate($course->title, 50) }}</p>
                                 </div>
-                                <div class="courses__item-bottom-three courses__item-bottom-four">
-                                    <ul class="list-wrap">
-                                        <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                            {{ $course?->lessons_count }}</li>
-                                        <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                            {{ $course?->enrollments_count }}</li>
-                                    </ul>
-                                </div>
                             </div>
                         </div>
                     @endforeach
@@ -309,14 +301,6 @@
                                         @endforeach
                                     </ul>
                                     <p>{{ truncate($course->title, 50) }}</p>
-                                </div>
-                                <div class="courses__item-bottom-three courses__item-bottom-four">
-                                    <ul class="list-wrap">
-                                        <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                            {{ $course?->lessons_count }}</li>
-                                        <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                            {{ $course?->enrollments_count }}</li>
-                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -377,14 +361,6 @@
                                     </ul>
                                     <p>{{ truncate($course->title, 50) }}</p>
                                 </div>
-                                <div class="courses__item-bottom-three courses__item-bottom-four">
-                                    <ul class="list-wrap">
-                                        <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                            {{ $course?->lessons_count }}</li>
-                                        <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                            {{ $course?->enrollments_count }}</li>
-                                    </ul>
-                                </div>
                             </div>
                         </div>
                     @endforeach
@@ -443,14 +419,6 @@
                                         @endforeach
                                     </ul>
                                     <p>{{ truncate($course->title, 50) }}</p>
-                                </div>
-                                <div class="courses__item-bottom-three courses__item-bottom-four">
-                                    <ul class="list-wrap">
-                                        <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                            {{ $course?->lessons_count }}</li>
-                                        <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                            {{ $course?->enrollments_count }}</li>
-                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -511,14 +479,6 @@
                                     </ul>
                                     <p>{{ truncate($course->title, 50) }}</p>
                                 </div>
-                                <div class="courses__item-bottom-three courses__item-bottom-four">
-                                    <ul class="list-wrap">
-                                        <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                            {{ $course?->lessons_count }}</li>
-                                        <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                            {{ $course?->enrollments_count }}</li>
-                                    </ul>
-                                </div>
                             </div>
                         </div>
                     @endforeach
@@ -577,14 +537,6 @@
                                         @endforeach
                                     </ul>
                                     <p>{{ truncate($course->title, 50) }}</p>
-                                </div>
-                                <div class="courses__item-bottom-three courses__item-bottom-four">
-                                    <ul class="list-wrap">
-                                        <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                            {{ $course?->lessons_count }}</li>
-                                        <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                            {{ $course?->enrollments_count }}</li>
-                                    </ul>
                                 </div>
                             </div>
                         </div>

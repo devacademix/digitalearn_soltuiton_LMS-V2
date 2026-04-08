@@ -128,19 +128,37 @@
                                                 </div>
                                             </div>
                                             <div class="offset-md-2 col-md-8">
-                                                <div class="form-group">
-                                                    <label>{{ __('Image') }} <code>({{ __('Recommended') }}: 510X410 PX)</code></label>
-                                                    <div id="image-preview" class="image-preview"
-                                                        @if ($testimonial->image) style="background-image: url({{ asset($testimonial->image) }}); background-size: cover; background-position: center center;" @endif>
-                                                        <label for="image-upload"
-                                                            id="image-label">{{ __('Image') }}</label>
-                                                        <input type="file" name="image" id="image-upload">
-                                                    </div>
-                                                    @error('image')
-                                                        <span class="text-danger">{{ $message }}</span>
-                                                    @enderror
+                                            <div class="form-group">
+                                                <label>{{ __('Image') }} <code>({{ __('Recommended') }}: 510X410 PX)</code></label>
+                                                <div id="image-preview" class="image-preview"
+                                                    @if ($testimonial->image) style="background-image: url({{ asset($testimonial->image) }}); background-size: cover; background-position: center center;" @endif>
+                                                    <label for="image-upload"
+                                                        id="image-label">{{ __('Image') }}</label>
+                                                    <input type="file" name="image" id="image-upload">
                                                 </div>
+                                                @error('image')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
                                             </div>
+                                        </div>
+                                        <div class="offset-md-2 col-md-8">
+                                            <div class="form-group">
+                                                <label for="video">{{ __('Video') }} <code>({{ __('Optional MP4/WebM, max 8MB') }})</code></label>
+                                                <input type="file" name="video" class="form-control" id="video"
+                                                    accept="video/mp4,video/webm,video/ogg,video/quicktime">
+                                                @if ($testimonial->video)
+                                                    <div class="mt-2">
+                                                        <video controls class="w-100" style="max-height: 260px;">
+                                                            <source src="{{ asset($testimonial->video) }}">
+                                                            {{ __('Your browser does not support the video tag.') }}
+                                                        </video>
+                                                    </div>
+                                                @endif
+                                                @error('video')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
+                                            </div>
+                                        </div>
                                         @endif
                                         <div class="text-center offset-md-2 col-md-8">
                                             <x-admin.update-button :text="__('Update')"></x-admin.update-button>
@@ -290,4 +308,3 @@
         });
     </script>
 @endpush
-

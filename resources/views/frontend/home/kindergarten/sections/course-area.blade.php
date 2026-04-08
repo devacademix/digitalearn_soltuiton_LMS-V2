@@ -239,21 +239,7 @@
                                     </h2>
                                     <p>{{ truncate($course->seo_description, 50) }}</p>
                                     <div class="courses__item-content-bottom-two">
-                                        <ul class="list-wrap">
-                                            <li>
-                                                <div class="icon">
-                                                    <i class="flaticon-book"></i>
-                                                </div>
-                                                <p><span>{{ __('Lessons') }}:</span>{{ $course?->lessons_count }}</p>
-                                            </li>
-                                            <li>
-                                                <div class="icon">
-                                                    <i class="flaticon-mortarboard"></i>
-                                                </div>
-                                                <p><span>{{ __('Students') }}:
-                                                    </span>{{ $course?->enrollments_count }}</p>
-                                            </li>
-                                        </ul>
+                                        @include('frontend.components.course-meta-numbers', ['lessons' => $course?->lessons_count, 'students' => $course?->enrollments_count])
                                     </div>
                                 </div>
                             </div>
@@ -305,21 +291,7 @@
                                     </h2>
                                     <p>{{ truncate($course->seo_description, 50) }}</p>
                                     <div class="courses__item-content-bottom-two">
-                                        <ul class="list-wrap">
-                                            <li>
-                                                <div class="icon">
-                                                    <i class="flaticon-book"></i>
-                                                </div>
-                                                <p><span>{{ __('Lessons') }}:</span>{{ $course?->lessons_count }}</p>
-                                            </li>
-                                            <li>
-                                                <div class="icon">
-                                                    <i class="flaticon-mortarboard"></i>
-                                                </div>
-                                                <p><span>{{ __('Students') }}:
-                                                    </span>{{ $course?->enrollments_count }}</p>
-                                            </li>
-                                        </ul>
+                                        @include('frontend.components.course-meta-numbers', ['lessons' => $course?->lessons_count, 'students' => $course?->enrollments_count])
                                     </div>
                                 </div>
                             </div>
@@ -371,21 +343,7 @@
                                     </h2>
                                     <p>{{ truncate($course->seo_description, 50) }}</p>
                                     <div class="courses__item-content-bottom-two">
-                                        <ul class="list-wrap">
-                                            <li>
-                                                <div class="icon">
-                                                    <i class="flaticon-book"></i>
-                                                </div>
-                                                <p><span>{{ __('Lessons') }}:</span>{{ $course?->lessons_count }}</p>
-                                            </li>
-                                            <li>
-                                                <div class="icon">
-                                                    <i class="flaticon-mortarboard"></i>
-                                                </div>
-                                                <p><span>{{ __('Students') }}:
-                                                    </span>{{ $course?->enrollments_count }}</p>
-                                            </li>
-                                        </ul>
+                                        @include('frontend.components.course-meta-numbers', ['lessons' => $course?->lessons_count, 'students' => $course?->enrollments_count])
                                     </div>
                                 </div>
                             </div>
@@ -437,21 +395,7 @@
                                     </h2>
                                     <p>{{ truncate($course->seo_description, 50) }}</p>
                                     <div class="courses__item-content-bottom-two">
-                                        <ul class="list-wrap">
-                                            <li>
-                                                <div class="icon">
-                                                    <i class="flaticon-book"></i>
-                                                </div>
-                                                <p><span>{{ __('Lessons') }}:</span>{{ $course?->lessons_count }}</p>
-                                            </li>
-                                            <li>
-                                                <div class="icon">
-                                                    <i class="flaticon-mortarboard"></i>
-                                                </div>
-                                                <p><span>{{ __('Students') }}:
-                                                    </span>{{ $course?->enrollments_count }}</p>
-                                            </li>
-                                        </ul>
+                                        @include('frontend.components.course-meta-numbers', ['lessons' => $course?->lessons_count, 'students' => $course?->enrollments_count])
                                     </div>
                                 </div>
                             </div>
@@ -503,21 +447,7 @@
                                     </h2>
                                     <p>{{ truncate($course->seo_description, 50) }}</p>
                                     <div class="courses__item-content-bottom-two">
-                                        <ul class="list-wrap">
-                                            <li>
-                                                <div class="icon">
-                                                    <i class="flaticon-book"></i>
-                                                </div>
-                                                <p><span>{{ __('Lessons') }}:</span>{{ $course?->lessons_count }}</p>
-                                            </li>
-                                            <li>
-                                                <div class="icon">
-                                                    <i class="flaticon-mortarboard"></i>
-                                                </div>
-                                                <p><span>{{ __('Students') }}:
-                                                    </span>{{ $course?->enrollments_count }}</p>
-                                            </li>
-                                        </ul>
+                                        @include('frontend.components.course-meta-numbers', ['lessons' => $course?->lessons_count, 'students' => $course?->enrollments_count])
                                     </div>
                                 </div>
                             </div>
@@ -569,22 +499,7 @@
                                     </h2>
                                     <p>{{ truncate($course->seo_description, 50) }}</p>
                                     <div class="courses__item-content-bottom-two">
-                                        <ul class="list-wrap">
-                                            <li>
-                                                <div class="icon">
-                                                    <i class="flaticon-book"></i>
-                                                </div>
-                                                <p><span>{{ __('Lessons') }}:</span>{{ $course?->lessons_count }}
-                                                </p>
-                                            </li>
-                                            <li>
-                                                <div class="icon">
-                                                    <i class="flaticon-mortarboard"></i>
-                                                </div>
-                                                <p><span>{{ __('Students') }}:
-                                                    </span>{{ $course?->enrollments_count }}</p>
-                                            </li>
-                                        </ul>
+                                        @include('frontend.components.course-meta-numbers', ['lessons' => $course?->lessons_count, 'students' => $course?->enrollments_count])
                                     </div>
                                 </div>
                             </div>

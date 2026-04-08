@@ -94,7 +94,7 @@
                                                             <li><i
                                                                     class="flaticon-mortarboard"></i>{{ $enroll->course->enrollments()->count() }}
                                                             </li>
-                                                            @if ($courseCompletedPercent == 100)
+                                                            @if ($courseCompletedPercent == 100 && (int) $enroll->course->certificate === 1)
                                                                 <li class="ms-auto">
                                                                     <a class="basic-button"
                                                                         href="{{ route('student.download-certificate', $enroll->course->id) }}"><i

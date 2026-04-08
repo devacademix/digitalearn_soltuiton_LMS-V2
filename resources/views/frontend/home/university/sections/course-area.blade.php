@@ -218,12 +218,6 @@
                                             </div>
                                             <span>({{ number_format($course->avg_rating, 1) ?? 0 }} {{__('Reviews')}})</span>
                                         </div>
-                                        <div class="courses__item-bottom-three">
-                                            <ul class="list-wrap">
-                                                <li><i class="flaticon-book"></i>{{__('Lessons')}} {{ $course?->lessons_count }}</li>
-                                                <li><i class="flaticon-mortarboard"></i>{{__('Students')}} {{ $course?->enrollments_count }}</li>
-                                            </ul>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -275,12 +269,6 @@
                                                 <i class="fas fa-star"></i>
                                             </div>
                                             <span>({{ number_format($course->avg_rating, 1) ?? 0 }} {{__('Reviews')}})</span>
-                                        </div>
-                                        <div class="courses__item-bottom-three">
-                                            <ul class="list-wrap">
-                                                <li><i class="flaticon-book"></i>{{__('Lessons')}} {{ $course?->lessons_count }}</li>
-                                                <li><i class="flaticon-mortarboard"></i>{{__('Students')}} {{ $course?->enrollments_count }}</li>
-                                            </ul>
                                         </div>
                                     </div>
                                 </div>
@@ -334,12 +322,6 @@
                                             </div>
                                             <span>({{ number_format($course->avg_rating, 1) ?? 0 }} {{__('Reviews')}})</span>
                                         </div>
-                                        <div class="courses__item-bottom-three">
-                                            <ul class="list-wrap">
-                                                <li><i class="flaticon-book"></i>{{__('Lessons')}} {{ $course?->lessons_count }}</li>
-                                                <li><i class="flaticon-mortarboard"></i>{{__('Students')}} {{ $course?->enrollments_count }}</li>
-                                            </ul>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -391,12 +373,6 @@
                                                 <i class="fas fa-star"></i>
                                             </div>
                                             <span>({{ number_format($course->avg_rating, 1) ?? 0 }} {{__('Reviews')}})</span>
-                                        </div>
-                                        <div class="courses__item-bottom-three">
-                                            <ul class="list-wrap">
-                                                <li><i class="flaticon-book"></i>{{__('Lessons')}} {{ $course?->lessons_count }}</li>
-                                                <li><i class="flaticon-mortarboard"></i>{{__('Students')}} {{ $course?->enrollments_count }}</li>
-                                            </ul>
                                         </div>
                                     </div>
                                 </div>
@@ -450,12 +426,6 @@
                                             </div>
                                             <span>({{ number_format($course->avg_rating, 1) ?? 0 }} {{__('Reviews')}})</span>
                                         </div>
-                                        <div class="courses__item-bottom-three">
-                                            <ul class="list-wrap">
-                                                <li><i class="flaticon-book"></i>{{__('Lessons')}} {{ $course?->lessons_count }}</li>
-                                                <li><i class="flaticon-mortarboard"></i>{{__('Students')}} {{ $course?->enrollments_count }}</li>
-                                            </ul>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -507,12 +477,6 @@
                                                 <i class="fas fa-star"></i>
                                             </div>
                                             <span>({{ number_format($course->avg_rating, 1) ?? 0 }} {{__('Reviews')}})</span>
-                                        </div>
-                                        <div class="courses__item-bottom-three">
-                                            <ul class="list-wrap">
-                                                <li><i class="flaticon-book"></i>{{__('Lessons')}} {{ $course?->lessons_count }}</li>
-                                                <li><i class="flaticon-mortarboard"></i>{{__('Students')}} {{ $course?->enrollments_count }}</li>
-                                            </ul>
                                         </div>
                                     </div>
                                 </div>

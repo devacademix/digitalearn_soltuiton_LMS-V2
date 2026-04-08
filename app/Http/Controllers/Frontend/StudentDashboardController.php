@@ -8,12 +8,10 @@ use App\Models\CourseChapterItem;
 use App\Models\CourseProgress;
 use App\Models\CourseReview;
 use App\Models\QuizResult;
-use Dompdf\Dompdf;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 use Illuminate\View\View;
-use Modules\CertificateBuilder\app\Models\CertificateBuilder;
-use Modules\CertificateBuilder\app\Models\CertificateBuilderItem;
+use Modules\CertificateBuilder\app\Services\CertificateService;
 use Modules\Order\app\Models\Enrollment;
 use Modules\Order\app\Models\Order;
 
@@ -45,46 +43,52 @@ class StudentDashboardController extends Controller {
         return view('frontend.student-dashboard.quiz-attempts.index', compact('quizAttempts'));
     }
 
-    function downloadCertificate(string $id) {
-        $certificate = CertificateBuilder::first();
-        $certificateItems = CertificateBuilderItem::all();
+    function downloadCertificate(string $id, CertificateService $certificateService) {
         $course = Course::withTrashed()->find($id);
+        if (!$course || (int) $course->certificate !== 1) {
+            return abort(404);
+        }
 
         $courseLectureCount = CourseChapterItem::whereHas('chapter', function ($q) use ($course) {
             $q->where('course_id', $course->id);
         })->count();
 
         $courseLectureCompletedByUser = CourseProgress::where('user_id', userAuth()->id)
-            ->where('course_id', $course->id)->where('watched', 1)->latest();
-
-        $completed_date = formatDate($courseLectureCompletedByUser->first()?->created_at);
-
-        $courseLectureCompletedByUser = CourseProgress::where('user_id', userAuth()->id)
             ->where('course_id', $course->id)->where('watched', 1)->count();
 
         $courseCompletedPercent = $courseLectureCount > 0 ? ($courseLectureCompletedByUser / $courseLectureCount) * 100 : 0;
 
-        if ($courseCompletedPercent != 100) {
+        if ($courseCompletedPercent < 100) {
             return abort(404);
         }
 
-        $html = view('frontend.student-dashboard.certificate.index', compact('certificateItems', 'certificate'))->render();
+        $certificate = $certificateService->generateAutomaticIfEligible((int) userAuth()->id, (int) $course->id);
 
-        $html = str_replace('[student_name]', userAuth()->name, $html);
-        $html = str_replace('[platform_name]', Cache::get('setting')->app_name, $html);
-        $html = str_replace('[course]', $course->title, $html);
-        $html = str_replace('[date]', formatDate($completed_date), $html);
-        $html = str_replace('[instructor_name]', $course->instructor->name, $html);
+        if (!$certificate) {
+            return redirect()->back()->with([
+                'alert-type' => 'error',
+                'messege' => __('Course is not fully completed yet or quiz pass requirement is missing.'),
+            ]);
+        }
 
-        // Initialize Dompdf
-        $dompdf = new Dompdf(array('enable_remote' => true));
+        if ($certificate->status === 'revoked') {
+            return redirect()->back()->with([
+                'alert-type' => 'error',
+                'messege' => __('Your certificate is revoked. Please contact the administrator.'),
+            ]);
+        }
 
-        // Load HTML content
-        $dompdf->loadHtml($html);
-        $dompdf->setPaper('A4', 'portrait');
+        if (!$certificate->pdf_path || !File::exists(public_path($certificate->pdf_path))) {
+            $certificate = $certificateService->reissueCertificate($certificate->certificate_id, $certificate->template_id, now());
+        }
 
-        $dompdf->render();
-        $dompdf->stream("certificate.pdf");
-        return redirect()->back();
+        if (!$certificate || !$certificate->pdf_path || !File::exists(public_path($certificate->pdf_path))) {
+            return redirect()->back()->with([
+                'alert-type' => 'error',
+                'messege' => __('Certificate file is missing. Please contact the administrator.'),
+            ]);
+        }
+
+        return response()->download(public_path($certificate->pdf_path), $certificate->certificate_id . '.pdf');
     }
 }

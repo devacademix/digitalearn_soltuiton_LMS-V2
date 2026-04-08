@@ -212,14 +212,6 @@
                                     <h2 class="title"><a
                                             href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a>
                                     </h2>
-                                    <div class="courses__item-bottom-three">
-                                        <ul class="list-wrap">
-                                            <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                                {{ $course?->lessons_count }}</li>
-                                            <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                                {{ $course?->enrollments_count }}</li>
-                                        </ul>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -260,14 +252,6 @@
                                     <h2 class="title"><a
                                             href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a>
                                     </h2>
-                                    <div class="courses__item-bottom-three">
-                                        <ul class="list-wrap">
-                                            <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                                {{ $course?->lessons_count }}</li>
-                                            <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                                {{ $course?->enrollments_count }}</li>
-                                        </ul>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -308,14 +292,6 @@
                                     <h2 class="title"><a
                                             href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a>
                                     </h2>
-                                    <div class="courses__item-bottom-three">
-                                        <ul class="list-wrap">
-                                            <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                                {{ $course?->lessons_count }}</li>
-                                            <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                                {{ $course?->enrollments_count }}</li>
-                                        </ul>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -356,14 +332,6 @@
                                     <h2 class="title"><a
                                             href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a>
                                     </h2>
-                                    <div class="courses__item-bottom-three">
-                                        <ul class="list-wrap">
-                                            <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                                {{ $course?->lessons_count }}</li>
-                                            <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                                {{ $course?->enrollments_count }}</li>
-                                        </ul>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -404,14 +372,6 @@
                                     <h2 class="title"><a
                                             href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a>
                                     </h2>
-                                    <div class="courses__item-bottom-three">
-                                        <ul class="list-wrap">
-                                            <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                                {{ $course?->lessons_count }}</li>
-                                            <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                                {{ $course?->enrollments_count }}</li>
-                                        </ul>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -452,14 +412,6 @@
                                     <h2 class="title"><a
                                             href="{{ route('course.show', $course->slug) }}">{{ truncate($course->title, 50) }}</a>
                                     </h2>
-                                    <div class="courses__item-bottom-three">
-                                        <ul class="list-wrap">
-                                            <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                                {{ $course?->lessons_count }}</li>
-                                            <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                                {{ $course?->enrollments_count }}</li>
-                                        </ul>
-                                    </div>
                                 </div>
                             </div>
                         </div>

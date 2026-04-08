@@ -225,14 +225,6 @@
                                         <h2 class="price">{{ currency($course->price) }}</h2>
                                     @endif
                                 </div>
-                                <div class="courses__item-bottom-three courses__item-bottom-six">
-                                    <ul class="list-wrap">
-                                        <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                            {{ $course?->lessons_count }}</li>
-                                        <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                            {{ $course?->enrollments_count }}</li>
-                                    </ul>
-                                </div>
                             </div>
                         </div>
                     @endforeach
@@ -276,14 +268,6 @@
                                     @else
                                         <h2 class="price">{{ currency($course->price) }}</h2>
                                     @endif
-                                </div>
-                                <div class="courses__item-bottom-three courses__item-bottom-six">
-                                    <ul class="list-wrap">
-                                        <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                            {{ $course?->lessons_count }}</li>
-                                        <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                            {{ $course?->enrollments_count }}</li>
-                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -329,14 +313,6 @@
                                         <h2 class="price">{{ currency($course->price) }}</h2>
                                     @endif
                                 </div>
-                                <div class="courses__item-bottom-three courses__item-bottom-six">
-                                    <ul class="list-wrap">
-                                        <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                            {{ $course?->lessons_count }}</li>
-                                        <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                            {{ $course?->enrollments_count }}</li>
-                                    </ul>
-                                </div>
                             </div>
                         </div>
                     @endforeach
@@ -380,14 +356,6 @@
                                     @else
                                         <h2 class="price">{{ currency($course->price) }}</h2>
                                     @endif
-                                </div>
-                                <div class="courses__item-bottom-three courses__item-bottom-six">
-                                    <ul class="list-wrap">
-                                        <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                            {{ $course?->lessons_count }}</li>
-                                        <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                            {{ $course?->enrollments_count }}</li>
-                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -433,14 +401,6 @@
                                         <h2 class="price">{{ currency($course->price) }}</h2>
                                     @endif
                                 </div>
-                                <div class="courses__item-bottom-three courses__item-bottom-six">
-                                    <ul class="list-wrap">
-                                        <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                            {{ $course?->lessons_count }}</li>
-                                        <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                            {{ $course?->enrollments_count }}</li>
-                                    </ul>
-                                </div>
                             </div>
                         </div>
                     @endforeach
@@ -484,14 +444,6 @@
                                     @else
                                         <h2 class="price">{{ currency($course->price) }}</h2>
                                     @endif
-                                </div>
-                                <div class="courses__item-bottom-three courses__item-bottom-six">
-                                    <ul class="list-wrap">
-                                        <li><i class="flaticon-book"></i>{{ __('Lessons') }}
-                                            {{ $course?->lessons_count }}</li>
-                                        <li><i class="flaticon-mortarboard"></i>{{ __('Students') }}
-                                            {{ $course?->enrollments_count }}</li>
-                                    </ul>
                                 </div>
                             </div>
                         </div>

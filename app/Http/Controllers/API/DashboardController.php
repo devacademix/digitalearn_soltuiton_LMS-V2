@@ -34,10 +34,10 @@ use Dompdf\Dompdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-use Modules\CertificateBuilder\app\Models\CertificateBuilder;
-use Modules\CertificateBuilder\app\Models\CertificateBuilderItem;
+use Modules\CertificateBuilder\app\Services\CertificateService;
 use Modules\Order\app\Models\Enrollment;
 use Modules\Order\app\Models\Order;
 
@@ -242,6 +242,11 @@ class DashboardController extends Controller {
         if ($progress) {
             $progress->watched = !$progress->watched;
             $progress->save();
+
+            if ($progress->watched) {
+                app(CertificateService::class)->generateAutomaticIfEligible((int) $user->id, (int) $progress->course_id);
+            }
+
             return response()->json(['status' => 'success', 'message' => 'Updated successfully.'], 200);
         }
         return response()->json(['status' => 'error', 'message' => 'You didnt watched this lesson'], 400);
@@ -315,6 +320,11 @@ class DashboardController extends Controller {
             'user_grade' => $grad,
             'status'     => $grad >= $quiz->pass_mark ? 'pass' : 'failed',
         ]);
+
+        if ($quizResult->status === 'pass') {
+            app(CertificateService::class)->generateAutomaticIfEligible((int) $user->id, (int) $quiz->course_id);
+        }
+
         return response()->json(['status' => 'success', 'data' => $quizResult], 200);
     }
     public function quiz_results(string $slug, int $id): JsonResponse {
@@ -765,45 +775,43 @@ class DashboardController extends Controller {
         if (!$user) {
             return response()->json(['status' => 'error', 'message' => 'UnAuthenticated'], 401);
         }
-        $certificate = CertificateBuilder::first();
-        $certificateItems = CertificateBuilderItem::all();
+
         $course = Course::withTrashed()->whereSlug($slug)->first();
+        if (!$course || (int) $course->certificate !== 1) {
+            return response()->json(['status' => 'error', 'message' => 'Not Found!'], 404);
+        }
 
         $courseLectureCount = CourseChapterItem::whereHas('chapter', function ($q) use ($course) {
             $q->where('course_id', $course->id);
         })->count();
 
         $courseLectureCompletedByUser = CourseProgress::where('user_id', $user->id)
-            ->where('course_id', $course->id)->where('watched', 1)->latest();
-
-        $completed_date = formatDate($courseLectureCompletedByUser->first()?->created_at);
-
-        $courseLectureCompletedByUser = CourseProgress::where('user_id', $user->id)
             ->where('course_id', $course->id)->where('watched', 1)->count();
 
         $courseCompletedPercent = $courseLectureCount > 0 ? ($courseLectureCompletedByUser / $courseLectureCount) * 100 : 0;
 
-        if ($courseCompletedPercent != 100) {
-            return abort(404);
+        if ($courseCompletedPercent < 100) {
+            return response()->json(['status' => 'error', 'message' => 'Course is not completed yet'], 422);
         }
 
-        $html = view('frontend.student-dashboard.certificate.index', compact('certificateItems', 'certificate'))->render();
+        $certificate = app(CertificateService::class)->generateAutomaticIfEligible((int) $user->id, (int) $course->id);
+        if (!$certificate) {
+            return response()->json(['status' => 'error', 'message' => 'Certificate is not available yet'], 422);
+        }
 
-        $html = str_replace('[student_name]', $user->name, $html);
-        $html = str_replace('[platform_name]', cache()->get('setting')->app_name, $html);
-        $html = str_replace('[course]', $course->title, $html);
-        $html = str_replace('[date]', formatDate($completed_date), $html);
-        $html = str_replace('[instructor_name]', $course->instructor->name, $html);
+        if ($certificate->status === 'revoked') {
+            return response()->json(['status' => 'error', 'message' => 'Certificate is revoked'], 403);
+        }
 
-        // Initialize Dompdf
-        $dompdf = new Dompdf(array('enable_remote' => true));
+        if (!$certificate->pdf_path || !File::exists(public_path($certificate->pdf_path))) {
+            $certificate = app(CertificateService::class)->reissueCertificate($certificate->certificate_id, $certificate->template_id, now());
+        }
 
-        // Load HTML content
-        $dompdf->loadHtml($html);
-        $dompdf->setPaper('A4', 'portrait');
+        if (!$certificate || !$certificate->pdf_path || !File::exists(public_path($certificate->pdf_path))) {
+            return response()->json(['status' => 'error', 'message' => 'Certificate file missing'], 404);
+        }
 
-        $dompdf->render();
-        return $dompdf->stream("certificate.pdf");
+        return response()->download(public_path($certificate->pdf_path), $certificate->certificate_id . '.pdf');
     }
     public function downloadInvoice(string $invoice_id) {
         $user = auth('sanctum')->user();

@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Cache;
 use App\Traits\GenerateSecureLinkTrait;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
+use Modules\CertificateBuilder\app\Services\CertificateService;
 
 class LearningController extends Controller {
     use GenerateSecureLinkTrait;
@@ -183,6 +184,11 @@ class LearningController extends Controller {
         if ($progress) {
             $progress->watched = $request->status;
             $progress->save();
+
+            if ((int) $request->status === 1) {
+                app(CertificateService::class)->generateAutomaticIfEligible((int) userAuth()->id, (int) $progress->course_id);
+            }
+
             return response()->json(['status' => 'success', 'message' => __('Updated successfully.')]);
         } else {
             if ($request->status == 0) {
@@ -235,6 +241,11 @@ class LearningController extends Controller {
             'user_grade' => $grad,
             'status'     => $grad >= $quiz->pass_mark ? 'pass' : 'failed',
         ]);
+
+        if ($quizResult->status === 'pass') {
+            app(CertificateService::class)->generateAutomaticIfEligible((int) userAuth()->id, (int) $quiz->course_id);
+        }
+
         return redirect()->route('student.quiz.result', ['id' => $id, 'result_id' => $quizResult->id]);
     }
 

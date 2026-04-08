@@ -149,6 +149,38 @@
                 'background-position': 'center',
                 'background-repeat': 'no-repeat'
             });
+
+            $.uploadPreview({
+                input_field: "#image-upload-footer",
+                preview_box: "#image-preview-footer",
+                label_field: "#image-label-footer",
+                label_default: "{{ __('Choose Image') }}",
+                label_selected: "{{ __('Change Image') }}",
+                no_label: false,
+                success_callback: null
+            });
+            $('#image-preview-footer').css({
+                'background-image': 'url({{ !empty($footerSetting?->logo) ? asset($footerSetting->logo) : '' }})',
+                'background-size': 'contain',
+                'background-position': 'center',
+                'background-repeat': 'no-repeat'
+            });
+
+            $.uploadPreview({
+                input_field: "#image-upload-certificate-signature",
+                preview_box: "#image-preview-certificate-signature",
+                label_field: "#image-label-certificate-signature",
+                label_default: "{{ __('Choose Image') }}",
+                label_selected: "{{ __('Change Image') }}",
+                no_label: false,
+                success_callback: null
+            });
+            $('#image-preview-certificate-signature').css({
+                'background-image': 'url({{ !empty(data_get($setting, 'default_certificate_signature')) ? asset(data_get($setting, 'default_certificate_signature')) : asset('uploads/website-images/signature.png') }})',
+                'background-size': 'contain',
+                'background-position': 'center',
+                'background-repeat': 'no-repeat'
+            });
             $.uploadPreview({
             input_field: "#image-upload-4",
             preview_box: "#image-preview-4",

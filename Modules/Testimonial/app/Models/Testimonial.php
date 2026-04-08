@@ -18,6 +18,7 @@ class Testimonial extends Model
         'image',
         'rating',
         'status',
+        'video',
     ];
 
     public function getNameAttribute(): ?string

@@ -90,6 +90,16 @@
                                                 @enderror
                                             </div>
                                         </div>
+                                        <div class="offset-md-2 col-md-8">
+                                            <div class="form-group">
+                                                <label for="video">{{ __('Video') }} <code>({{ __('Optional MP4/WebM, max 8MB') }})</code></label>
+                                                <input type="file" name="video" class="form-control" id="video"
+                                                    accept="video/mp4,video/webm,video/ogg,video/quicktime">
+                                                @error('video')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
+                                            </div>
+                                        </div>
                                         <div class="text-center offset-md-2 col-md-8">
                                             <x-admin.save-button :text="__('Save')" />
                                         </div>
@@ -119,4 +129,3 @@
         });
     </script>
 @endpush
-

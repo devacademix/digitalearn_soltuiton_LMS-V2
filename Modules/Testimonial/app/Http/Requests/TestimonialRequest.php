@@ -20,13 +20,9 @@ class TestimonialRequest extends FormRequest
             'comment' => 'required|string|max:5000',
         ];
 
-        if ($this->isMethod('put')) {
+        if ($this->isMethod('post') || $this->isMethod('put')) {
             $rules['image'] = 'nullable|image|max:2048';
-            $rules['rating'] = 'nullable';
-        }
-
-        if ($this->isMethod('post')) {
-            $rules['image'] = 'nullable|image|max:2048';
+            $rules['video'] = 'nullable|mimetypes:video/mp4,video/webm,video/ogg,video/quicktime|max:8192';
             $rules['rating'] = 'nullable';
         }
 
@@ -47,6 +43,8 @@ class TestimonialRequest extends FormRequest
             'comment.max' => __('The comment may not be greater than 5000 characters.'),
             'image.image' => __('The image must be an image.'),
             'image.max' => __('The image may not be greater than 2048 kilobytes.'),
+            'video.mimetypes' => __('The video must be a file of type mp4, webm, ogg or quicktime.'),
+            'video.max' => __('The video may not be greater than 8192 kilobytes.'),
         ];
     }
 }
